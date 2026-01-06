@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<Advertisements>
+
+	<Ad>
+		<ImageUrl>\images\images.jpg</ImageUrl>
+		<NavigateUrl>http://www.rku.ac.in/</NavigateUrl>
+		<Impression>2</Impression>
+		<Keywords>shopping</Keywords>
+	</Ad>
+
+	<Ad>
+		<ImageUrl>\images\images (1).jpg</ImageUrl>
+		<NavigateUrl>http://www.rku.ac.in/</NavigateUrl>
+		<Impression>5</Impression>
+		<Keywords>shopping</Keywords>
+	</Ad>
+
+	<Ad>
+		<ImageUrl>\images\images (2).jpg</ImageUrl>
+		<NavigateUrl>http://www.rku.ac.in/</NavigateUrl>
+		<Impression>5</Impression>
+		<Keywords>shopping</Keywords>
+	</Ad>
+</Advertisements>
