@@ -81,6 +81,10 @@
     <Content Include="T1Q2.aspx" />
     <Content Include="T1Q3.aspx" />
     <Content Include="T1Q4.aspx" />
+    <Content Include="T2Q1.aspx" />
+    <Content Include="T2Q1.xml" />
+    <Content Include="T2Q2.aspx" />
+    <Content Include="T2Q3.aspx" />
     <Content Include="validationControl.aspx" />
     <Content Include="Web.config" />
     <Content Include="Adverticement.xml" />
@@ -163,6 +167,27 @@
     </Compile>
     <Compile Include="T1Q4.aspx.designer.cs">
       <DependentUpon>T1Q4.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="T2Q1.aspx.cs">
+      <DependentUpon>T2Q1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="T2Q1.aspx.designer.cs">
+      <DependentUpon>T2Q1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="T2Q2.aspx.cs">
+      <DependentUpon>T2Q2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="T2Q2.aspx.designer.cs">
+      <DependentUpon>T2Q2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="T2Q3.aspx.cs">
+      <DependentUpon>T2Q3.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="T2Q3.aspx.designer.cs">
+      <DependentUpon>T2Q3.aspx</DependentUpon>
     </Compile>
     <Compile Include="validationControl.aspx.cs">
       <DependentUpon>validationControl.aspx</DependentUpon>
