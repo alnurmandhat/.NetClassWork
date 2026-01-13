@@ -14,7 +14,7 @@
         <tr>
             <td width="25%">Saving Account No :</td>
             <td width="35%">
-                <asp:TextBox ID="txtAccountNo" runat="server"></asp:TextBox>
+                <asp:TextBox ID="txtAccountNo" runat="server" OnTextChanged="txtAccountNo_TextChanged" AutoPostBack="True"></asp:TextBox>
             </td>
             <td width="40%">
                 <asp:RequiredFieldValidator ID="rfvAccNo" runat="server"
@@ -28,7 +28,7 @@
         <tr>
             <td>Account Holder Name :</td>
             <td>
-                <asp:TextBox ID="txtHolderName" runat="server"></asp:TextBox>
+                <asp:TextBox ID="txtHolderName" runat="server" ReadOnly ="true"></asp:TextBox>
             </td>
             <td>
                 <asp:RequiredFieldValidator ID="rfvHolder" runat="server"

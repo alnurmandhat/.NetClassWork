@@ -1,6 +1,11 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/LoanMaster.master" AutoEventWireup="true" CodeFile="updateApplication.aspx.cs" Inherits="updateApplication" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
+    <style type="text/css">
+        .auto-style1 {
+            height: 29px;
+        }
+    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
 
@@ -10,17 +15,17 @@
     <tr>
         <td>Loan No :</td>
         <td>
-            <asp:TextBox ID="txtLoanNo" runat="server"></asp:TextBox>
-            <asp:Button ID="Button1" runat="server" Text="Get Loan Details" />
+            <asp:TextBox ID="txtLoanNo" runat="server" AutoPostBack="True" OnTextChanged="txtLoanNo_TextChanged"></asp:TextBox>
+            <asp:Button ID="Button1" runat="server" Text="Get Loan Details" OnClick="Button1_Click" />
         </td>
     </tr>
 
     <tr>
-        <td>Saving Account No :</td>
-        <td>
+        <td class="auto-style1">Saving Account No :</td>
+        <td class="auto-style1">
             <asp:TextBox ID="txtAccountNo" runat="server"></asp:TextBox>
         </td>
-        <td>
+        <td class="auto-style1">
       <asp:RequiredFieldValidator ID="rfvAccNo" runat="server"
      ControlToValidate="txtAccountNo"
      ErrorMessage="Account No is required"
@@ -142,7 +147,7 @@
 
     <tr>
         <td colspan="2" style="text-align:center;">
-            <asp:Button ID="Button2" runat="server"  Text="Update Application" />
+            <asp:Button ID="Button2" runat="server"  Text="Update Application" OnClick="Button2_Click" />
         </td>
     </tr>
 

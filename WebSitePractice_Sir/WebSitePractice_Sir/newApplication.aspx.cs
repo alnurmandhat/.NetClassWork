@@ -37,4 +37,20 @@ public partial class newApplication : System.Web.UI.Page
 
 
     }
+
+    protected void txtAccountNo_TextChanged(object sender, EventArgs e)
+    {
+        string actno = txtAccountNo.Text.ToString();
+        SqlConnection con = new SqlConnection(con_string);
+        con.Open();
+        string query = "SELECT  * FROM Account WHERE  SavingActNo =@SavingActNo  ";
+        SqlCommand cmd = new SqlCommand(query, con);
+        cmd.Parameters.AddWithValue("@SavingActNo", actno);
+        SqlDataReader dr = cmd.ExecuteReader();
+        if (dr.Read())
+        {
+            txtHolderName.Text = dr.GetValue(1).ToString();
+
+        }
+    }
 }
