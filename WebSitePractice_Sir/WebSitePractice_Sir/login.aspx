@@ -19,11 +19,13 @@
                  <td><asp:TextBox ID="TextBox2" runat="server"></asp:TextBox></td>
              </tr>
                 <tr>
-                    <td> <asp:Button ID="Button1" runat="server" Text="Sign In" OnClick="Button1_Click" /></td>
+                    <td> <asp:Button ID="Button1" runat="server" Text="Sign In" OnClick="Button1_Click" style="height: 29px" /></td>
                     <td> <asp:Button ID="Button2" runat="server" Text="Reset" /></td>
                     <td> <asp:LinkButton ID="LinkButton1" runat="server">Register</asp:LinkButton></td>
                 </tr>
             </table>
+            <br />
+            <asp:Label ID="Label1" runat="server" Text="Label"></asp:Label>
         </div>
     </form>
 </body>

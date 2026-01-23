@@ -35,41 +35,45 @@ public partial class updateApplication : System.Web.UI.Page
 
         cmd.ExecuteNonQuery();
         con.Close();
-       // lblMsg.Text = "Record Added !!!";
+        lblMsg.Text = "Record Updated !!!";
+        // lblMsg.Text = "Record Added !!!";
 
     }
-
+    //get data
     protected void Button1_Click(object sender, EventArgs e)
     {
         string loanNo= txtLoanNo.Text.Trim().ToString();
-        SqlConnection con = new SqlConnection();
+        
+        SqlConnection con = new SqlConnection(con_string);
         con.Open();
-        string query = "SELECT * FROM [Loan] WHERE LoanNo=@LoanNo";
+        string query = "SELECT * FROM [Loan] WHERE LoanNo = @LoanNo";
         SqlCommand cmd = new SqlCommand(query, con);
         cmd.Parameters.AddWithValue("@LoanNo", loanNo);
         SqlDataReader dr = cmd.ExecuteReader();
         if (dr.Read())
         {
             txtAccountNo.Text = dr.GetValue(1).ToString();
+            string AcctNo = txtAccountNo.Text;
             //txtAccountHolder.Text = dr.GetValue(2).ToString();
-            ddlLoanCategory.SelectedValue = dr.GetValue(2).ToString();
-            ddlLoanType.SelectedValue = dr.GetValue(3).ToString();
+            ddlLoanCategory.SelectedValue = dr.GetValue(2).ToString().Trim();
+            ddlLoanType.SelectedValue = dr.GetValue(3).ToString().Trim();
             txtIssueDate.Text = dr.GetValue(4).ToString();
             txtLoanAmount.Text = dr.GetValue(5).ToString();
             txtAddress.Text = dr.GetValue(6).ToString();
             txtRemarks.Text= dr.GetValue(7).ToString();
-            FetchAccountHolderName(loanNo);
+            FetchAccountHolderName(AcctNo);
             // txtAccountHolder.Text = dr["AccountNo"].ToString();
         }
     }
-    protected void FetchAccountHolderName(String actName)
+    protected void FetchAccountHolderName(String AcctNo)
     {
-        string loanNo = txtAccountNo.Text;
+
+        string acc = AcctNo.ToString();
         SqlConnection con = new SqlConnection(con_string);
         con.Open();
-        string query = "SELECT  * FROM Account WHERE  SavingActNo =@AccountNo  ";
+        string query = "SELECT  * FROM Account WHERE  SavingActNo =@acc  ";
         SqlCommand cmd = new SqlCommand(query, con);
-        cmd.Parameters.AddWithValue("@LoanNo", loanNo);
+        cmd.Parameters.AddWithValue("@acc", acc);
         SqlDataReader dr = cmd.ExecuteReader();
         if (dr.Read())
         {

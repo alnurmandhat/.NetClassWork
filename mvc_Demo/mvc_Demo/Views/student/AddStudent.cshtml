@@ -1,4 +1,5 @@
-﻿@{
+﻿@model mvc_Demo.Models.student
+@{
     ViewBag.Title = "Add Student";
 }
 
@@ -52,29 +53,66 @@
                     <p class="text-muted small">Please enter the student details below</p>
                 </div>
 
-                <form action="/Student/Add" method="post">
+                <form method="post">
+
+                    @if (TempData["msg"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["msg"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
                     <div class="mb-3">
                         <label class="form-label small fw-bold text-uppercase" style="letter-spacing: 0.5px;">Full Name</label>
-                        <input type="text" name="StudentName" class="form-control" placeholder="Enter full name" required>
+                        @Html.TextBoxFor(m => m.name, "", new
+                        {
+                            @class = "form-control",
+                       @placeholder = "Enter full name"
+                        })
+                        @Html.ValidationMessageFor(m => m.name, "", new
+                        { @class = "text-danger" })
+                        @* <input type="text" name="StudentName" class="form-control" placeholder="Enter full name" required>*@
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label small fw-bold text-uppercase" style="letter-spacing: 0.5px;">Age</label>
-                        <input type="number" name="Age" class="form-control" placeholder="e.g. 20" min="1" max="100" required>
+                        @Html.TextBoxFor(m => m.age, "", new
+                   {
+                            @class = "form-control",
+                       @placeholder = "Enter Age"
+                        })
+
+                        @Html.ValidationMessageFor(m => m.age, "",
+                       new { @class = "text-danger" })
+
+                        @*<input type="number" name="Age" class="form-control" placeholder="e.g. 20" min="1" max="100" required>*@
                     </div>
 
                     <div class="mb-4">
                         <label class="form-label small fw-bold text-uppercase  w-100" style="letter-spacing: 0.5px;">City</label>
-                        <input type="text" name="City" class="form-control  w-100" placeholder="Enter city name" required>
+                        @Html.TextBoxFor(m => m.city, "",
+                       new
+                            {
+                                @class = "form-control",
+                           @placeholder = "Enter City"
+                            })
+                        @Html.ValidationMessageFor(m => m.city, "",
+                       new { @class = "text-danger" })
+                        @*<input type="text" name="City" class="form-control  w-100" placeholder="Enter city name" required>*@
                     </div>
 
                     <button type="submit" class="btn btn-primary btn-submit w-100 shadow-sm">Save Student Info</button>
 
-                    @*<div class="text-center mt-3">
-                        <a href="@Url.Action("Index", "Student")" class="text-decoration-none small text-muted">
-                            <i class="bi bi-arrow-left"></i> Back to List
+                    <div class="text-center mt-3">
+                        <a href="@Url.Action("FetchStudent", "Student")" class="text-decoration-none small text-muted">
+                            <i class="bi bi-arrow-left"></i> Back
                         </a>
-                    </div>*@
+                    </div>
+                    @*<div class="text-center mt-3">
+            <a href="@Url.Action("Index", "Student")" class="text-decoration-none small text-muted">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+        </div>*@
                 </form>
 
             </div>

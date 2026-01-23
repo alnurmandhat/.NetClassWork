@@ -15,7 +15,7 @@
             <td class="label">Loan No :</td>
             <td class="auto-style1">
                 <asp:TextBox ID="txtLoanNo" runat="server"></asp:TextBox>
-                <asp:Button ID="btnGetLoan" runat="server" Text="Get Loan Details" CssClass="btn" />
+                <asp:Button ID="btnGetLoan" runat="server" Text="Get Loan Details" CssClass="btn" OnClick="btnGetLoan_Click" />
             </td>
         </tr>
 

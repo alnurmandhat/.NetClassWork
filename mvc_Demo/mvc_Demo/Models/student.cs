@@ -11,7 +11,6 @@ namespace mvc_Demo.Models
     {
         //property only not table prop
         [Key]
-        [Required]
         public int student_id{ get; set; }
 
         [Required(ErrorMessage ="Enter Name")]
@@ -21,7 +20,7 @@ namespace mvc_Demo.Models
         public int age{ get; set; }
 
         [Required(ErrorMessage ="Enter City")]
-        public int city{ get; set; }
+        public string city{ get; set; }
 
         
     }
