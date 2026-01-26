@@ -53,4 +53,9 @@ public partial class newApplication : System.Web.UI.Page
 
         }
     }
+
+    protected void txtHolderName_TextChanged(object sender, EventArgs e)
+    {
+
+    }
 }

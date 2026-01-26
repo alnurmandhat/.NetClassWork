@@ -15,7 +15,12 @@
             <td class="label">Loan No :</td>
             <td class="auto-style1">
                 <asp:TextBox ID="txtLoanNo" runat="server"></asp:TextBox>
-                <asp:Button ID="btnGetLoan" runat="server" Text="Get Loan Details" CssClass="btn" OnClick="btnGetLoan_Click" />
+                <asp:Button ID="btnGetLoan" 
+                    runat="server" 
+                    Text="Get Loan Details" 
+                    CssClass="btn" 
+                    CausesValidation="false"
+                    OnClick="btnGetLoan_Click" />
             </td>
         </tr>
 
@@ -144,9 +149,14 @@
         <tr>
             <td colspan="2" align="center">
                 <asp:Button ID="btnDiscard" runat="server"
-                    Text="Discard Application" CssClass="btn" />
+                    Text="Discard Application" CssClass="btn" OnClick="btnDiscard_Click" />
             </td>
         </tr>
+          <tr>
+      <td colspan="3" style="text-align:center;">
+          <asp:Label ID="lblMsg" runat="server" ForeColor="Green"></asp:Label>
+      </td>
+  </tr>
     </table>
 </asp:Content>
 

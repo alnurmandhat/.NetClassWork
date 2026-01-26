@@ -2,12 +2,12 @@
     AutoEventWireup="true" CodeFile="updateApplication.aspx.cs"
     Inherits="updateApplication" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+<%--<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
         table { border-collapse: collapse; width:70%; margin:auto; }
         td { padding:5px; }
     </style>
-</asp:Content>
+</asp:Content>--%>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 

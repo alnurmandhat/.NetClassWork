@@ -31,7 +31,7 @@ public partial class Discard : System.Web.UI.Page
             string AcctNo = txtAccountNo.Text;
             //txtAccountHolder.Text = dr.GetValue(2).ToString();
             ddlCategory.SelectedValue = dr.GetValue(2).ToString().Trim();
-            ddlType.SelectedValue = dr.GetValue(3).ToString().Trim();
+           ddlType.SelectedValue = dr.GetValue(3).ToString().Trim();
             txtIssueDate.Text = dr.GetValue(4).ToString();
             txtAmount.Text = dr.GetValue(5).ToString();
             txtAddress.Text = dr.GetValue(6).ToString();
@@ -39,8 +39,6 @@ public partial class Discard : System.Web.UI.Page
             FetchAccountHolderName(AcctNo);
             // txtAccountHolder.Text = dr["AccountNo"].ToString();
         }
-        con.Close();
-
     }
     protected void FetchAccountHolderName(String AcctNo)
     {
@@ -59,4 +57,36 @@ public partial class Discard : System.Web.UI.Page
         }
     }
 
+
+    protected void btnDiscard_Click(object sender, EventArgs e)
+    {
+        SqlConnection con = new SqlConnection(con_string);
+        con.Open();
+
+        string query = "DELETE FROM Loan WHERE AccountNo = @AccountNo";
+
+        SqlCommand cmd = new SqlCommand(query, con);
+        cmd.Parameters.AddWithValue("@AccountNo", txtAccountNo.Text);
+
+        int rows = cmd.ExecuteNonQuery();
+        con.Close();
+
+        if (rows > 0)
+        {
+            lblMsg.Text = "Record Deleted Successfully !!!";
+
+            // Optional: clear fields after delete
+            txtAccountNo.Text = "";
+            ddlCategory.SelectedIndex = 0;
+            ddlType.SelectedIndex = 0;
+            txtIssueDate.Text = "";
+            txtAmount.Text = "";
+            txtAddress.Text = "";
+            txtRemarks.Text = "";
+        }
+        else
+        {
+            lblMsg.Text = "Record Not Found !!!";
+        }
+    }
 }

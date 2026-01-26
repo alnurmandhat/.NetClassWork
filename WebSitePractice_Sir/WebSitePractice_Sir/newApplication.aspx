@@ -28,7 +28,7 @@
         <tr>
             <td>Account Holder Name :</td>
             <td>
-                <asp:TextBox ID="txtHolderName" runat="server" ReadOnly ="true"></asp:TextBox>
+                <asp:TextBox ID="txtHolderName" runat="server" ReadOnly ="true" OnTextChanged="txtHolderName_TextChanged"></asp:TextBox>
             </td>
             <td>
                 <asp:RequiredFieldValidator ID="rfvHolder" runat="server"
